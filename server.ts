@@ -21,7 +21,7 @@ import type {
   User,
 } from './src/types.ts';
 
-const app = express();
+export const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '25mb' }));
@@ -636,4 +636,11 @@ async function startServer() {
   });
 }
 
-startServer();
+if (process.env.VERCEL !== '1') {
+  startServer().catch((error) => {
+    console.error('Failed to start Office Mystery:', error);
+    process.exit(1);
+  });
+}
+
+export default app;
